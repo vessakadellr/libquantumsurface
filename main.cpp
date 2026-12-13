@@ -36,20 +36,32 @@ void text_contains() {
     (void)found;
 }
 
+void sum_range() {
+    int acc = 0;
+    for (int i = 10; i <= 20; ++i) acc += i;
+    (void)acc;
+}
+
+void sum_odds() {
+    int acc = 0;
+    for (int i = 1; i <= 10; ++i) {
+        if (i % 2 != 0) acc += i;
+    }
+    (void)acc;
+}
+
 extern "C" int lucid_thicket();
-extern "C" void silver_kite();
-extern "C" void calm_haven();
-extern "C" void bright_delta();
-extern "C" void placid_haven();
+extern "C" void golden_ripple();
+extern "C" void noble_canyon();
 
 int main() {
     sum_evens();
     shift_right();
     count_multiples();
     text_contains();
-    silver_kite();
-    calm_haven();
-    bright_delta();
-    placid_haven();
+    sum_range();
+    sum_odds();
+    golden_ripple();
+    noble_canyon();
     return lucid_thicket();
 }
