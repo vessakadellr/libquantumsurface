@@ -8,20 +8,6 @@ void sum_evens() {
     (void)acc;
 }
 
-void shift_right() {
-    unsigned int n = 256u;
-    unsigned int shifted = n >> 3;
-    (void)shifted;
-}
-
-void count_multiples() {
-    int count = 0;
-    for (int i = 1; i <= 100; ++i) {
-        if (i % 7 == 0) count += 1;
-    }
-    (void)count;
-}
-
 void text_contains() {
     std::string text = "hidden harbor";
     std::string part = "harbor";
@@ -51,17 +37,15 @@ void sum_odds() {
 }
 
 extern "C" int lucid_thicket();
-extern "C" void golden_ripple();
-extern "C" void noble_canyon();
+extern "C" void serene_boulder();
+extern "C" void misty_ripple();
 
 int main() {
     sum_evens();
-    shift_right();
-    count_multiples();
     text_contains();
     sum_range();
     sum_odds();
-    golden_ripple();
-    noble_canyon();
+    serene_boulder();
+    misty_ripple();
     return lucid_thicket();
 }
