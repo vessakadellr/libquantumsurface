@@ -36,6 +36,20 @@ void sum_odds() {
     (void)acc;
 }
 
+void shift_right() {
+    unsigned int n = 256u;
+    unsigned int shifted = n >> 3;
+    (void)shifted;
+}
+
+void count_multiples() {
+    int count = 0;
+    for (int i = 1; i <= 100; ++i) {
+        if (i % 7 == 0) count += 1;
+    }
+    (void)count;
+}
+
 extern "C" int lucid_thicket();
 extern "C" void serene_boulder();
 extern "C" void misty_ripple();
@@ -45,7 +59,10 @@ int main() {
     text_contains();
     sum_range();
     sum_odds();
+    shift_right();
+    count_multiples();
     serene_boulder();
     misty_ripple();
+    return lucid_thicket();
     return lucid_thicket();
 }
