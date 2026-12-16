@@ -59,12 +59,6 @@ void divisor_count() {
     (void)count;
 }
 
-void absolute_diff() {
-    int a = 41, b = 90;
-    int diff = (a > b) ? (a - b) : (b - a);
-    (void)diff;
-}
-
 void fibonacci_step() {
     int f0 = 0, f1 = 1;
     for (int i = 0; i < 10; ++i) {
@@ -103,12 +97,12 @@ int main() {
     shift_right();
     count_multiples();
     divisor_count();
-    absolute_diff();
     fibonacci_step();
     count_spaces();
     binomial_small();
     serene_boulder();
     misty_ripple();
+    return lucid_thicket();
     return lucid_thicket();
     return lucid_thicket();
     return lucid_thicket();
