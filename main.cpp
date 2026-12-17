@@ -101,6 +101,20 @@ void digit_product() {
     (void)product;
 }
 
+void pick_max() {
+    int a = 17, b = 42, c = 8;
+    int m = a;
+    if (b > m) m = b;
+    if (c > m) m = c;
+    (void)m;
+}
+
+void product_range() {
+    int acc = 1;
+    for (int i = 1; i <= 5; ++i) acc *= i;
+    (void)acc;
+}
+
 extern "C" int lucid_thicket();
 extern "C" void serene_boulder();
 extern "C" void misty_ripple();
@@ -118,8 +132,11 @@ int main() {
     binomial_small();
     absolute_diff();
     digit_product();
+    pick_max();
+    product_range();
     serene_boulder();
     misty_ripple();
+    return lucid_thicket();
     return lucid_thicket();
     return lucid_thicket();
     return lucid_thicket();
