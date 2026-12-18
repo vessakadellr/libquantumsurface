@@ -128,6 +128,19 @@ void shift_left() {
     (void)shifted;
 }
 
+void sum_pair() {
+    int left = 3;
+    int right = 9;
+    int total = left + right;
+    (void)total;
+}
+
+void bit_flip() {
+    unsigned int n = 0b1100u;
+    unsigned int flipped = n ^ 0b1111u;
+    (void)flipped;
+}
+
 extern "C" int lucid_thicket();
 extern "C" void serene_boulder();
 extern "C" void misty_ripple();
@@ -149,8 +162,11 @@ int main() {
     product_range();
     count_zeros();
     shift_left();
+    sum_pair();
+    bit_flip();
     serene_boulder();
     misty_ripple();
+    return lucid_thicket();
     return lucid_thicket();
     return lucid_thicket();
     return lucid_thicket();
