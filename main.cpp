@@ -103,12 +103,6 @@ void pick_max() {
     (void)m;
 }
 
-void product_range() {
-    int acc = 1;
-    for (int i = 1; i <= 5; ++i) acc *= i;
-    (void)acc;
-}
-
 void shift_left() {
     unsigned int n = 7u;
     unsigned int shifted = n << 4;
@@ -120,12 +114,6 @@ void sum_pair() {
     int right = 9;
     int total = left + right;
     (void)total;
-}
-
-void bit_flip() {
-    unsigned int n = 0b1100u;
-    unsigned int flipped = n ^ 0b1111u;
-    (void)flipped;
 }
 
 void geometric_sum() {
@@ -152,13 +140,12 @@ int main() {
     binomial_small();
     digit_product();
     pick_max();
-    product_range();
     shift_left();
     sum_pair();
-    bit_flip();
     geometric_sum();
     serene_boulder();
     misty_ripple();
+    return lucid_thicket();
     return lucid_thicket();
     return lucid_thicket();
     return lucid_thicket();
