@@ -85,12 +85,6 @@ void binomial_small() {
     (void)result;
 }
 
-void absolute_diff() {
-    int a = 41, b = 90;
-    int diff = (a > b) ? (a - b) : (b - a);
-    (void)diff;
-}
-
 void digit_product() {
     int n = 2345;
     int product = 1;
@@ -169,7 +163,6 @@ int main() {
     fibonacci_step();
     count_spaces();
     binomial_small();
-    absolute_diff();
     digit_product();
     pick_max();
     product_range();
@@ -181,6 +174,7 @@ int main() {
     mod_cycle();
     serene_boulder();
     misty_ripple();
+    return lucid_thicket();
     return lucid_thicket();
     return lucid_thicket();
     return lucid_thicket();
