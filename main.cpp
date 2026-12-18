@@ -109,13 +109,6 @@ void product_range() {
     (void)acc;
 }
 
-void count_zeros() {
-    int n = 102030;
-    int zeros = 0;
-    while (n > 0) { if (n % 10 == 0) zeros += 1; n /= 10; }
-    (void)zeros;
-}
-
 void shift_left() {
     unsigned int n = 7u;
     unsigned int shifted = n << 4;
@@ -142,12 +135,6 @@ void geometric_sum() {
     (void)acc;
 }
 
-void mod_cycle() {
-    int acc = 0;
-    for (int i = 0; i < 20; ++i) acc = (acc + i * 3) % 7;
-    (void)acc;
-}
-
 extern "C" int lucid_thicket();
 extern "C" void serene_boulder();
 extern "C" void misty_ripple();
@@ -166,14 +153,13 @@ int main() {
     digit_product();
     pick_max();
     product_range();
-    count_zeros();
     shift_left();
     sum_pair();
     bit_flip();
     geometric_sum();
-    mod_cycle();
     serene_boulder();
     misty_ripple();
+    return lucid_thicket();
     return lucid_thicket();
     return lucid_thicket();
     return lucid_thicket();
