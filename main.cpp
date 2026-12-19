@@ -103,12 +103,6 @@ void pick_max() {
     (void)m;
 }
 
-void shift_left() {
-    unsigned int n = 7u;
-    unsigned int shifted = n << 4;
-    (void)shifted;
-}
-
 void sum_pair() {
     int left = 3;
     int right = 9;
@@ -272,7 +266,6 @@ int main() {
     binomial_small();
     digit_product();
     pick_max();
-    shift_left();
     sum_pair();
     geometric_sum();
     detect_moran_number();
