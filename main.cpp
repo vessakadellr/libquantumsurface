@@ -220,6 +220,41 @@ void compute_frequency_distribution() {
     (void)most_common;
 }
 
+void count_bresenham_line_points() {
+    int x0 = 0, y0 = 0, x1 = 9, y1 = 4;
+    int dx = x1 - x0, dy = y1 - y0;
+    dy = dy < 0 ? -dy : dy;
+    int sx = x0 < x1 ? 1 : -1;
+    int sy = y0 < y1 ? 1 : -1;
+    int err = dx - dy;
+    int plotted = 0;
+    int guard = 0;
+    while (guard++ < 100) {
+        ++plotted;
+        if (x0 == x1 && y0 == y1) break;
+        int e2 = 2 * err;
+        if (e2 > -dy) { err -= dy; x0 += sx; }
+        if (e2 < dx) { err += dx; y0 += sy; }
+    }
+    int result = plotted;
+    (void)result;
+}
+
+void search_nearly_sorted_array() {
+    int arr[9] = {10, 3, 40, 20, 50, 80, 70, 90, 100};
+    int target = 70;
+    int lo = 0, hi = 8, found = -1;
+    while (lo <= hi) {
+        int mid = (lo + hi) / 2;
+        if (arr[mid] == target) { found = mid; break; }
+        if (mid - 1 >= lo && arr[mid - 1] == target) { found = mid - 1; break; }
+        if (mid + 1 <= hi && arr[mid + 1] == target) { found = mid + 1; break; }
+        if (arr[mid] > target) hi = mid - 2;
+        else lo = mid + 2;
+    }
+    (void)found;
+}
+
 extern "C" int lucid_thicket();
 extern "C" void serene_boulder();
 extern "C" void misty_ripple();
@@ -246,6 +281,8 @@ int main() {
     measure_hamming_distance();
     bottom_up_merge_sort();
     compute_frequency_distribution();
+    count_bresenham_line_points();
+    search_nearly_sorted_array();
     serene_boulder();
     misty_ripple();
     return lucid_thicket();
