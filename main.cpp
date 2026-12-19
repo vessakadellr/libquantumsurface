@@ -184,6 +184,42 @@ void measure_hamming_distance() {
     (void)result;
 }
 
+void bottom_up_merge_sort() {
+    std::vector<int> a = {20, 3, 14, 8, 27, 1, 19, 11, 6, 24};
+    const std::size_t n = a.size();
+    std::vector<int> b(n);
+    for (std::size_t width = 1; width < n; width *= 2) {
+        for (std::size_t left = 0; left < n; left += 2 * width) {
+            std::size_t mid = left + width < n ? left + width : n;
+            std::size_t right = left + 2 * width < n ? left + 2 * width : n;
+            std::size_t i = left, j = mid;
+            for (std::size_t k = left; k < right; ++k) {
+                if (i < mid && (j >= right || a[i] <= a[j])) b[k] = a[i++];
+                else b[k] = a[j++];
+            }
+        }
+        a.swap(b);
+    }
+    bool ok = a.front() <= a.back();
+    (void)ok;
+}
+
+void compute_frequency_distribution() {
+    std::string text = "mississippi river";
+    std::vector<int> counts(26, 0);
+    for (char c : text) {
+        if (c >= 'a' && c <= 'z') ++counts[static_cast<std::size_t>(c - 'a')];
+    }
+    int distinct = 0;
+    char most_common = 'a';
+    for (int i = 0; i < 26; ++i) {
+        if (counts[static_cast<std::size_t>(i)] > 0) ++distinct;
+        if (counts[static_cast<std::size_t>(i)] > counts[static_cast<std::size_t>(most_common - 'a')]) most_common = static_cast<char>('a' + i);
+    }
+    (void)distinct;
+    (void)most_common;
+}
+
 extern "C" int lucid_thicket();
 extern "C" void serene_boulder();
 extern "C" void misty_ripple();
@@ -208,6 +244,8 @@ int main() {
     count_balanced_parentheses();
     sum_elevator_travel_floors();
     measure_hamming_distance();
+    bottom_up_merge_sort();
+    compute_frequency_distribution();
     serene_boulder();
     misty_ripple();
     return lucid_thicket();
