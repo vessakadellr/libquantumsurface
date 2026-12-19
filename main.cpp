@@ -155,6 +155,35 @@ void count_balanced_parentheses() {
     (void)dyck_words;
 }
 
+void sum_elevator_travel_floors() {
+    std::vector<int> requests = {3, 9, 2, 7, 7, 1};
+    int current = 0;
+    int travelled = 0;
+    int stops = 0;
+    for (int target : requests) {
+        int delta = target - current;
+        if (delta < 0) delta = -delta;
+        if (delta > 0) stops++;
+        travelled += delta;
+        current = target;
+    }
+    int result = travelled * 10 + stops;
+    (void)result;
+}
+
+void measure_hamming_distance() {
+    unsigned int left = 0xF0F0AAAAu;
+    unsigned int right = 0x0FF05555u;
+    unsigned int diff = left ^ right;
+    int distance = 0;
+    while (diff != 0u) {
+        diff &= diff - 1u;
+        ++distance;
+    }
+    int result = distance;
+    (void)result;
+}
+
 extern "C" int lucid_thicket();
 extern "C" void serene_boulder();
 extern "C" void misty_ripple();
@@ -177,6 +206,8 @@ int main() {
     geometric_sum();
     detect_moran_number();
     count_balanced_parentheses();
+    sum_elevator_travel_floors();
+    measure_hamming_distance();
     serene_boulder();
     misty_ripple();
     return lucid_thicket();
