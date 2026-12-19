@@ -123,6 +123,38 @@ void geometric_sum() {
     (void)acc;
 }
 
+void detect_moran_number() {
+    int n = 186;
+    int s = 0;
+    for (int t = n; t > 0; t /= 10) s += t % 10;
+    bool moran = false;
+    if (s > 0 && n % s == 0) {
+        int q = n / s;
+        moran = q > 1;
+        for (int d = 2; d * d <= q; ++d) {
+            if (q % d == 0) moran = false;
+        }
+    }
+    (void)moran;
+}
+
+void count_balanced_parentheses() {
+    int pairs = 4;
+    std::vector<std::string> level = {""};
+    for (int step = 0; step < 2 * pairs; ++step) {
+        std::vector<std::string> next;
+        for (const std::string& s : level) {
+            int balance = 0;
+            for (char c : s) balance += (c == '(') ? 1 : -1;
+            if (static_cast<int>(s.size()) - balance < pairs * 2 - static_cast<int>(s.size())) next.push_back(s + '(');
+            if (balance > 0) next.push_back(s + ')');
+        }
+        level.swap(next);
+    }
+    std::size_t dyck_words = level.size();
+    (void)dyck_words;
+}
+
 extern "C" int lucid_thicket();
 extern "C" void serene_boulder();
 extern "C" void misty_ripple();
@@ -143,21 +175,9 @@ int main() {
     shift_left();
     sum_pair();
     geometric_sum();
+    detect_moran_number();
+    count_balanced_parentheses();
     serene_boulder();
     misty_ripple();
-    return lucid_thicket();
-    return lucid_thicket();
-    return lucid_thicket();
-    return lucid_thicket();
-    return lucid_thicket();
-    return lucid_thicket();
-    return lucid_thicket();
-    return lucid_thicket();
-    return lucid_thicket();
-    return lucid_thicket();
-    return lucid_thicket();
-    return lucid_thicket();
-    return lucid_thicket();
-    return lucid_thicket();
     return lucid_thicket();
 }
